@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdelrhman & Fayzah Wedding Invitation</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #111;
+            --secondary: #777;
+            --accent: #e63946;
+            --bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--primary);
+            overflow-x: hidden;
+        }
+
+
+        section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        h1,
+        h2 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, #ffffff, #f7f7f7);
+        }
+
+
+        .names {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+        }
+
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .count-box {
+            font-size: 1.5rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 45ch;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        .rsvp input,
+        .rsvp select {
+            padding: 10px;
+            margin: 10px;
+            width: 250px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .music-btn,
+        .lang-btn {
+            position: fixed;
+            top: 20px;
+            padding: 10px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+        }
+
+        .music-btn {
+            right: 20px;
+        }
+
+        .lang-btn {
+            right: 70px;
+        }
+
+        .fade {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 1s;
+        }
+
+        .fade.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            padding: 20px;
+            color: var(--secondary);
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -10px;
+            color: #ff4d88;
+            animation: floatUp 6s linear infinite;
+            font-size: 20px;
+        }
+
+        @keyframes floatUp {
+            to {
+                transform: translateY(-110vh);
+                opacity: 0;
+            }
+        }
+
+        a .btn {
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Music -->
+    <audio id="music" loop autoplay muted playsinline>
+        <source src="videoplayback.m4a" type="audio/mp4">
+    </audio>
+
+    <button class="music-btn btn" onclick="toggleMusic()">🎵</button>
+    <button class="lang-btn btn" onclick="toggleLang()">AR</button>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1 class="names fade" data-en="Abdelrhman & Fayzah" data-ar="عبدالرحمن و فايزه">Abdelrhman & Fayzah</h1>
+        <p class="subtitle fade" data-en="You're invited to our wedding" data-ar="ندعوكم لحضور حفل زفافنا">You're
+            invited to our wedding</p>
+        <button class="btn fade" onclick="scrollToDetails()" data-en="View Invitation" data-ar="عرض الدعوة">View
+            Invitation</button>
+
+        <div class="countdown fade">
+            <div class="count-box"><span id="days">0</span><br><span data-en="Days" data-ar="أيام">Days</span></div>
+            <div class="count-box"><span id="hours">0</span><br><span data-en="Hours" data-ar="ساعات">Hours</span></div>
+            <div class="count-box"><span id="minutes">0</span><br><span data-en="Minutes" data-ar="دقائق">Minutes</span>
+            </div>
+            <div class="count-box"><span id="seconds">0</span><br><span data-en="Seconds" data-ar="ثواني">Seconds</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Details -->
+    <section id="details" class="fade">
+        <h2 data-en="Wedding Details" data-ar="تفاصيل الزفاف">Wedding Details</h2>
+
+        <p data-en="Date: 1 July 2026" data-ar="التاريخ: 1 يوليو 2026">
+            Date: 1 July 2026
+        </p>
+
+        <p data-en="Location: Milano Hall for Weddings, Beheira, Egypt"
+            data-ar="الموقع: قاعة ميلانو للأفراح، البحيرة، مصر">
+            Location: Milano Hall for Weddings, Beheira, Egypt
+        </p>
+
+        <!-- Google Maps Button -->
+        <br>
+        <a href="https://maps.app.goo.gl/iFEKus56fW1iEvB98" target="_blank">
+            <button class="btn" data-en="Open in Google Maps" data-ar="فتح الموقع في خرائط جوجل">
+                Open in Google Maps
+            </button>
+        </a>
+
+    </section>
+
+
+    <!-- Gallery -->
+    <section class="fade">
+        <h2 data-en="Gallery" data-ar="الصور">Gallery</h2>
+        <div class="gallery">
+            <img src="image1.jpg">
+            <img src="image2.jpg">
+            <img src="image3.jpg">
+            <img src="image4.jpg">
+        </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="rsvp fade">
+        <h2 data-en="RSVP" data-ar="تأكيد الحضور">RSVP</h2>
+        <input type="text" placeholder="Name" data-en-placeholder="Name" data-ar-placeholder="الاسم"><br>
+        <select>
+            <option data-en="Will you attend?" data-ar="هل ستحضر؟">Will you attend?</option>
+            <option data-en="Yes" data-ar="نعم">Yes</option>
+            <option data-en="No" data-ar="لا">No</option>
+        </select><br>
+        <button class="btn" onclick="alert('Thank you!')" data-en="Confirm" data-ar="تأكيد">Confirm</button>
+    </section>
+
+    <footer class="fade">
+        <p data-en="Abdelrhman & Fayzah ❤️" data-ar="عبدالرحمن و فايزه ❤️">Abdelrhman & Fayzah ❤️</p>
+    </footer>
+
+    <script>
+
+        // Countdown
+        const weddingDate = new Date("July 1, 2026 00:00:00").getTime();
+
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = weddingDate - now;
+
+            document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            document.getElementById("minutes").innerText = Math.floor((diff / (1000 * 60)) % 60);
+            document.getElementById("seconds").innerText = Math.floor((diff / 1000) % 60);
+        }, 1000);
+
+        // Music toggle
+        let playing = false;
+
+        // Try autoplay on load (required workaround for browsers)
+        // Force autoplay with sound when page loads
+        window.addEventListener("load", function () {
+            const music = document.getElementById("music");
+
+            music.muted = true;
+
+            const playPromise = music.play();
+
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    // autoplay started muted, now unmute smoothly
+                    setTimeout(() => {
+                        music.muted = false;
+                        music.volume = 0;
+                        fadeInMusic(music);
+                    }, 1000);
+                }).catch(() => {
+                    // If blocked, enable on first interaction automatically
+                    document.addEventListener("pointerdown", function () {
+                        music.muted = false;
+                        music.play();
+                        fadeInMusic(music);
+                    }, { once: true });
+                });
+            }
+        });
+
+        // Smooth fade-in effect
+        function fadeInMusic(audio) {
+            let vol = 0;
+            const interval = setInterval(() => {
+                if (vol < 1) {
+                    vol += 0.05;
+                    audio.volume = vol;
+                } else {
+                    clearInterval(interval);
+                }
+            }, 200);
+        }
+
+        function enableSoundOnce() {
+            const music = document.getElementById("music");
+            music.muted = false;
+            music.play();
+            document.removeEventListener("click", enableSoundOnce);
+        }
+        function toggleMusic() {
+            const music = document.getElementById("music");
+            if (playing) {
+                music.pause();
+            } else {
+                music.play();
+            }
+            playing = !playing;
+        }
+
+        // Scroll
+        function scrollToDetails() {
+            document.getElementById("details").scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Fade animation
+        const fades = document.querySelectorAll('.fade');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('show');
+            });
+        });
+        fades.forEach(el => observer.observe(el));
+
+        // Language toggle
+        let lang = "en";
+        function toggleLang() {
+            lang = lang === "en" ? "ar" : "en";
+
+            document.querySelector('.lang-btn').innerText = lang === "en" ? "AR" : "EN";
+
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.innerText = el.getAttribute(`data-${lang}`);
+            });
+
+            document.querySelectorAll('input').forEach(el => {
+                el.placeholder = el.getAttribute(`data-${lang}-placeholder`);
+            });
+
+            document.body.style.direction = lang === "ar" ? "rtl" : "ltr";
+        }
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 6000);
+        }, 500);
+
+
+    </script>
+
+</body>
+
+</html>
